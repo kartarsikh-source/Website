@@ -1,7 +1,7 @@
 /* ===== EDIT THESE SETTINGS ===== */
 var SETTINGS = {
   // Paste your Google Apps Script web app URL here (ends in /exec)
-  FORM_URL: "",
+  FORM_URL: "https://script.google.com/macros/s/AKfycbwkJ4iXdZAh201dGB3kZZLOjxAVwOItDtYLNxF2hrKJwFabV_BWhnCeiFpnPFzLkucB/exec",
   // Paste your Facebook and Instagram page links between the quotes
   FACEBOOK_URL: "",
   INSTAGRAM_URL: "",
