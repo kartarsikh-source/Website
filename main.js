@@ -3,8 +3,8 @@ var SETTINGS = {
   // Paste your Google Apps Script web app URL here (ends in /exec)
   FORM_URL: "https://script.google.com/macros/s/AKfycbwkJ4iXdZAh201dGB3kZZLOjxAVwOItDtYLNxF2hrKJwFabV_BWhnCeiFpnPFzLkucB/exec",
   // Paste your Facebook and Instagram page links between the quotes
-  FACEBOOK_URL: "",
-  INSTAGRAM_URL: "",
+  FACEBOOK_URL: "https://www.facebook.com/profile.php?id=100085641036532",
+  INSTAGRAM_URL: "https://www.instagram.com/kartardhaulprec/",
   // Google Analytics ID, looks like G-XXXXXXXXXX (leave empty until you have it)
   GA_ID: "G-VQLXD7HY0M"
 };
