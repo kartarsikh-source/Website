@@ -6,7 +6,7 @@ var SETTINGS = {
   FACEBOOK_URL: "",
   INSTAGRAM_URL: "",
   // Google Analytics ID, looks like G-XXXXXXXXXX (leave empty until you have it)
-  GA_ID: ""
+  GA_ID: "G-VQLXD7HY0M"
 };
 /* ===== END SETTINGS ===== */
 
