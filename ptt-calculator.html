@@ -61,15 +61,15 @@
 <h1>BC property transfer tax calculator for Surrey buyers</h1>
 <p>Enter the price of the home you are looking at in Surrey and see roughly how much property transfer tax (PTT) you would pay on completion day, including the first-time home buyer exemption and the newly built home exemption.</p>
 
-<form class="card calc" id="ptt-form" novalidate>
-<div class="field"><label for="ptt-price">Purchase price (fair market value)</label><input id="ptt-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 750,000"></div>
-<div class="field"><label for="ptt-type">Which applies to you?</label><select id="ptt-type" name="type">
+<form class="card calc ptt-calc" novalidate>
+<div class="field"><label for="ptt-price">Purchase price (fair market value)</label><input id="ptt-price" class="ptt-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 750,000"></div>
+<div class="field"><label for="ptt-type">Which applies to you?</label><select id="ptt-type" class="ptt-type" name="type">
 <option value="standard">No exemption (standard rates)</option>
 <option value="fthb">First-time home buyer</option>
 <option value="new">Newly built home</option>
 </select></div>
 <button class="btn" type="submit">Calculate</button>
-<div class="calc-result" id="ptt-result" role="status" aria-live="polite"></div>
+<div class="calc-result ptt-result" role="status" aria-live="polite"></div>
 </form>
 <p class="note">Rates and thresholds checked against the Government of B.C. website on December 4, 2026. The current exemption thresholds have applied since April 1, 2024. The calculator assumes the whole property is residential, the parcel is 0.5 hectares or smaller, and every buyer qualifies for the exemption you pick. It does not include the 20% additional tax for foreign buyers.</p>
 
@@ -106,46 +106,6 @@
 </div>
 </section>
 </main>
-<script>
-(function () {
-  function ptt(v) {
-    var t = 0.01 * Math.min(v, 200000);
-    if (v > 200000) { t += 0.02 * (Math.min(v, 2000000) - 200000); }
-    if (v > 2000000) { t += 0.03 * (v - 2000000); }
-    if (v > 3000000) { t += 0.02 * (v - 3000000); }
-    return t;
-  }
-  function exemption(v, type, tax) {
-    if (type === "fthb") {
-      if (v <= 500000) { return tax; }
-      if (v <= 835000) { return 8000; }
-      if (v < 860000) { return 8000 * (860000 - v) / 25000; }
-      return 0;
-    }
-    if (type === "new") {
-      if (v <= 1100000) { return tax; }
-      if (v < 1150000) { return tax * (1150000 - v) / 50000; }
-      return 0;
-    }
-    return 0;
-  }
-  function money(n) { return "$" + Math.round(n).toLocaleString("en-CA"); }
-  var form = document.getElementById("ptt-form");
-  var out = document.getElementById("ptt-result");
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-    var v = Number(document.getElementById("ptt-price").value.replace(/[^0-9.]/g, ""));
-    if (!v || v <= 0) { out.innerHTML = "<p>Please enter a purchase price, for example 750000.</p>"; return; }
-    var type = document.getElementById("ptt-type").value;
-    var tax = ptt(v);
-    var ex = exemption(v, type, tax);
-    var rows = "<tr><th scope=\"row\">Property transfer tax before exemption</th><td>" + money(tax) + "</td></tr>";
-    if (type !== "standard") { rows += "<tr><th scope=\"row\">Exemption</th><td>&minus;" + money(ex) + "</td></tr>"; }
-    rows += "<tr class=\"total\"><th scope=\"row\">Estimated PTT to pay</th><td>" + money(tax - ex) + "</td></tr>";
-    out.innerHTML = "<table>" + rows + "</table>";
-  });
-})();
-</script>
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-grid">
@@ -185,6 +145,7 @@
 </div>
 </div>
 </footer>
+<script src="ptt-calc.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

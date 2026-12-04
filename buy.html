@@ -44,11 +44,26 @@
 </header>
 <main id="main">
 <section class="hero">
-<div class="wrap">
+<div class="wrap hero-inner hero-calc">
+<div>
 <p class="eyebrow">Buy</p>
 <h1>Buying your first home in Surrey</h1>
 <p class="lead">Here's the process in plain language. Every situation is different, so contact me for help with yours.</p>
 <div class="btn-row"><a class="btn" href="contact.html">Talk to Kartar</a></div>
+</div>
+<form class="card calc ptt-calc" novalidate aria-labelledby="mini-ptt-title">
+<h2 class="calc-title" id="mini-ptt-title">Property transfer tax calculator</h2>
+<div class="field"><label for="mini-ptt-price">Purchase price</label><input id="mini-ptt-price" class="ptt-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 750,000"></div>
+<div class="field"><label for="mini-ptt-type">Which applies to you?</label><select id="mini-ptt-type" class="ptt-type" name="type">
+<option value="fthb">First-time home buyer</option>
+<option value="standard">No exemption (standard rates)</option>
+<option value="new">Newly built home</option>
+</select></div>
+<button class="btn" type="submit">Calculate</button>
+<div class="calc-result ptt-result" role="status" aria-live="polite"></div>
+<p class="note calc-note">Rates checked on gov.bc.ca, December 4, 2026. General information only, not legal, financial or tax advice.</p>
+<a class="btn btn-outline" href="ptt-calculator.html">Find out more</a>
+</form>
 </div>
 </section>
 
@@ -134,6 +149,7 @@
 </div>
 </div>
 </footer>
+<script src="ptt-calc.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

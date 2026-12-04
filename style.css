@@ -164,3 +164,10 @@ article.post h2 { margin-top: 1.4em; }
 .calc-result th, .calc-result td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
 .calc-result td { text-align: right; white-space: nowrap; }
 .calc-result tr.total th, .calc-result tr.total td { font-weight: 700; border-bottom: 0; }
+.hero-calc .calc { margin: 24px 0 0; }
+.calc-title { font-size: 1.15rem; }
+.calc-note { margin: 12px 0; font-size: .85rem; }
+@media (min-width: 720px) {
+  .hero-inner.hero-calc { grid-template-columns: 1fr 340px; align-items: start; }
+  .hero-calc .calc { margin-top: 0; }
+}
