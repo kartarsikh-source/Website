@@ -23,9 +23,15 @@
     }
     return 0;
   }
+  var CHECKED = "December 4, 2026";
+  var DISCLAIMER = "Rates checked on gov.bc.ca on " + CHECKED + ". This calculator gives an estimate only, based on the rates published by the Province of BC on the date shown. It is general information, not legal, tax or financial advice, and it is not a final or guaranteed amount. Rates, thresholds and exemptions can change and depend on your situation. Do not rely on this result. Confirm your actual property transfer tax with your lawyer or notary and the BC government before making any decision.";
   function money(n) { return "$" + Math.round(n).toLocaleString("en-CA"); }
   document.querySelectorAll("form.ptt-calc").forEach(function (form) {
     var out = form.querySelector(".ptt-result");
+    var note = document.createElement("p");
+    note.className = "note calc-note";
+    note.textContent = DISCLAIMER;
+    out.insertAdjacentElement("afterend", note);
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var v = Number(form.querySelector(".ptt-price").value.replace(/[^0-9.]/g, ""));
