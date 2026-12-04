@@ -158,3 +158,9 @@ article.post h2 { margin-top: 1.4em; }
   .sticky-call { display: none; }
   .site-footer { padding-bottom: 28px; }
 }
+
+.calc { margin: 0 0 1em; }
+.calc-result table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.calc-result th, .calc-result td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.calc-result td { text-align: right; white-space: nowrap; }
+.calc-result tr.total th, .calc-result tr.total td { font-weight: 700; border-bottom: 0; }
