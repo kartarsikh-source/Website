@@ -53,13 +53,12 @@
 </div>
 <form class="card calc ptt-calc" novalidate aria-labelledby="mini-ptt-title">
 <h2 class="calc-title" id="mini-ptt-title">Property transfer tax calculator</h2>
-<div class="field"><label for="mini-ptt-price">Purchase price</label><input id="mini-ptt-price" class="ptt-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 750,000"></div>
+<div class="field"><label for="mini-ptt-price">Purchase price</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-ptt-price" class="ptt-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="750,000"></div></div>
 <div class="field"><label for="mini-ptt-type">Which applies to you?</label><select id="mini-ptt-type" class="ptt-type" name="type">
 <option value="fthb">First-time home buyer</option>
 <option value="standard">No exemption (standard rates)</option>
 <option value="new">Newly built home</option>
 </select></div>
-<button class="btn" type="submit">Calculate</button>
 <div class="calc-result ptt-result" role="status" aria-live="polite"></div>
 <a class="btn btn-outline" href="ptt-calculator.html">Find out more</a>
 </form>

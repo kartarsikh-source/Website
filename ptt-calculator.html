@@ -62,13 +62,12 @@
 <p>Enter the price of the home you are looking at in Surrey and see roughly how much property transfer tax (PTT) you would pay on completion day, including the first-time home buyer exemption and the newly built home exemption.</p>
 
 <form class="card calc ptt-calc" novalidate>
-<div class="field"><label for="ptt-price">Purchase price (fair market value)</label><input id="ptt-price" class="ptt-price" name="price" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 750,000"></div>
+<div class="field"><label for="ptt-price">Purchase price (fair market value)</label><div class="money-input"><span aria-hidden="true">$</span><input id="ptt-price" class="ptt-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="750,000"></div></div>
 <div class="field"><label for="ptt-type">Which applies to you?</label><select id="ptt-type" class="ptt-type" name="type">
 <option value="standard">No exemption (standard rates)</option>
 <option value="fthb">First-time home buyer</option>
 <option value="new">Newly built home</option>
 </select></div>
-<button class="btn" type="submit">Calculate</button>
 <div class="calc-result ptt-result" role="status" aria-live="polite"></div>
 </form>
 <p class="note">Rates and thresholds checked against the Government of B.C. website on December 4, 2026. The current exemption thresholds have applied since April 1, 2024. The calculator assumes the whole property is residential, the parcel is 0.5 hectares or smaller, and every buyer qualifies for the exemption you pick. It does not include the 20% additional tax for foreign buyers.</p>

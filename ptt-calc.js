@@ -28,21 +28,36 @@
   function money(n) { return "$" + Math.round(n).toLocaleString("en-CA"); }
   document.querySelectorAll("form.ptt-calc").forEach(function (form) {
     var out = form.querySelector(".ptt-result");
+    var price = form.querySelector(".ptt-price");
+    var type = form.querySelector(".ptt-type");
     var note = document.createElement("p");
-    note.className = "note calc-note";
+    note.className = "calc-note";
     note.textContent = DISCLAIMER;
     out.insertAdjacentElement("afterend", note);
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var v = Number(form.querySelector(".ptt-price").value.replace(/[^0-9.]/g, ""));
-      if (!v || v <= 0) { out.innerHTML = "<p>Please enter a purchase price, for example 750000.</p>"; return; }
-      var type = form.querySelector(".ptt-type").value;
-      var tax = ptt(v);
-      var ex = exemption(v, type, tax);
-      var rows = "<tr><th scope=\"row\">Property transfer tax before exemption</th><td>" + money(tax) + "</td></tr>";
-      if (type !== "standard") { rows += "<tr><th scope=\"row\">Exemption</th><td>&minus;" + money(ex) + "</td></tr>"; }
-      rows += "<tr class=\"total\"><th scope=\"row\">Estimated PTT to pay</th><td>" + money(tax - ex) + "</td></tr>";
-      out.innerHTML = "<table>" + rows + "</table>";
+    var names = { fthb: "first-time buyer exemption", "new": "newly built home exemption" };
+    function render() {
+      var v = Number(price.value.replace(/[^0-9.]/g, ""));
+      var amount = "$0";
+      var detail = "Enter a price to see your estimate.";
+      if (v > 0) {
+        var t = type.value;
+        var tax = ptt(v);
+        var ex = exemption(v, t, tax);
+        amount = money(tax - ex);
+        detail = "Tax " + money(tax);
+        if (t !== "standard") { detail += " minus " + names[t] + " " + money(ex); }
+      }
+      out.innerHTML = "<span class=\"ptt-total-label\">Estimated PTT to pay</span>" +
+        "<span class=\"ptt-total-amount\">" + amount + "</span>" +
+        "<span class=\"ptt-detail\">" + detail + "</span>";
+    }
+    price.addEventListener("input", render);
+    price.addEventListener("blur", function () {
+      var v = Number(price.value.replace(/[^0-9.]/g, ""));
+      if (v > 0) { price.value = Math.round(v).toLocaleString("en-CA"); }
     });
+    type.addEventListener("change", render);
+    form.addEventListener("submit", function (ev) { ev.preventDefault(); render(); });
+    render();
   });
 })();
