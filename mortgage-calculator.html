@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortgage Payment &amp; CMHC Calculator for BC | Kartar Dhaul</title>
+<meta name="description" content="Free BC mortgage payment calculator with CMHC insurance. See your payment and full monthly cost with property tax, strata and heat. Built for Surrey buyers.">
+<link rel="canonical" href="https://kartardhaul.ca/mortgage-calculator.html">
+<meta name="theme-color" content="#008fd5">
+<meta property="og:title" content="Mortgage Payment &amp; CMHC Calculator for BC | Kartar Dhaul">
+<meta property="og:description" content="Free BC mortgage payment calculator with CMHC insurance. See your payment and full monthly cost with property tax, strata and heat. Built for Surrey buyers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kartardhaul.ca/mortgage-calculator.html">
+<meta property="og:locale" content="en_CA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=2">
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@type": "BreadcrumbList",
+"itemListElement": [
+{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kartardhaul.ca/"},
+{"@type": "ListItem", "position": 2, "name": "Buy", "item": "https://kartardhaul.ca/buy.html"},
+{"@type": "ListItem", "position": 3, "name": "Mortgage payment and CMHC calculator", "item": "https://kartardhaul.ca/mortgage-calculator.html"}
+]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is the CMHC premium paid up front?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually not. Most buyers add it to the mortgage, so it is paid off over time with interest. CMHC notes that provincial sales tax on the premium applies only in Quebec, Ontario and Saskatchewan, so it does not apply to a home in Surrey."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why is my bank's payment a little different?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Lenders round differently, may use a different insurer, and may quote a variable rate that does not compound the same way. Treat this result as a ballpark and get the exact figure from your lender."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does 20% down avoid mortgage insurance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. With 20% or more down, a regular bank mortgage normally does not need default insurance, so there is no premium. You still have to pass the mortgage stress test."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does accelerated bi-weekly mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You pay half your monthly payment every two weeks. That works out to one extra monthly payment a year, which pays the mortgage down faster."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="stripe"></div>
+<header class="site-header">
+<div class="wrap header-wrap">
+<div class="header-row">
+<a class="brand" href="index.html">Kartar <span>Dhaul</span></a>
+<div class="header-actions">
+<a class="btn btn-call" href="tel:+17789550703">Call or text</a>
+<button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav">Menu</button>
+</div>
+</div>
+<nav class="main-nav" id="main-nav" aria-label="Main">
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="buy.html" aria-current="page">Buy</a></li>
+<li><a href="surrey.html">Surrey</a></li>
+<li><a href="sell.html">Sell</a></li>
+<li><a href="commercial.html">Commercial</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="youtube.html">YouTube</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main id="main">
+<section class="block">
+<div class="wrap">
+<article class="post">
+<p class="post-meta">By Kartar Dhaul PREC* &middot; Surrey, BC</p>
+<h1>Mortgage payment and CMHC insurance calculator for BC buyers</h1>
+<p>Thinking about your first home in Surrey? Enter the price, your down payment and an interest rate to see roughly what your mortgage payment would be. If you put down less than 20%, the calculator adds the CMHC mortgage insurance premium for you, and it can add property tax, strata fees and heat so you see the full monthly cost.</p>
+
+<form class="card calc mortgage-calc" novalidate>
+<div class="field"><label for="mc-price">Purchase price</label><div class="money-input"><span aria-hidden="true">$</span><input id="mc-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="650,000"></div></div>
+<div class="field"><label for="mc-down">Down payment</label><input id="mc-down" name="down" type="text" enterkeyhint="done" inputmode="decimal" autocomplete="off" placeholder="10"></div>
+<div class="field"><label for="mc-downunit">Down payment is entered as</label><select id="mc-downunit" name="downunit">
+<option value="pct">A percent of the price</option>
+<option value="amt">A dollar amount</option>
+</select></div>
+<div class="field"><label for="mc-rate">Interest rate (%)</label><input id="mc-rate" name="rate" type="text" enterkeyhint="done" inputmode="decimal" autocomplete="off" placeholder="4.5"></div>
+<div class="field"><label for="mc-years">Amortization</label><select id="mc-years" name="years">
+<option value="25">25 years</option>
+<option value="30">30 years</option>
+<option value="20">20 years</option>
+<option value="15">15 years</option>
+</select></div>
+<div class="field"><label for="mc-freq">Payment frequency</label><select id="mc-freq" name="freq">
+<option value="monthly">Monthly</option>
+<option value="biweekly">Bi-weekly</option>
+<option value="accbiweekly">Accelerated bi-weekly</option>
+<option value="weekly">Weekly</option>
+</select></div>
+<div class="field"><label for="mc-tax">Property tax per year (optional)</label><div class="money-input"><span aria-hidden="true">$</span><input id="mc-tax" name="tax" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+<div class="field"><label for="mc-strata">Strata fee per month (optional)</label><div class="money-input"><span aria-hidden="true">$</span><input id="mc-strata" name="strata" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+<div class="field"><label for="mc-heat">Heat per month (optional)</label><div class="money-input"><span aria-hidden="true">$</span><input id="mc-heat" name="heat" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
+<div class="calc-result mc-result" role="status" aria-live="polite"></div>
+</form>
+<p class="note">Rules as of December 5, 2026. Sources: <a href="https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost" rel="noopener" target="_blank">CMHC premium rates</a>, <a href="https://www.cmhc-schl.gc.ca/media-newsroom/notices/2024/cmhc-revises-homeowner-mortgage-loan-insurance-premiums" rel="noopener" target="_blank">CMHC 30-year surcharge</a>, <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html" rel="noopener" target="_blank">minimum down payment (Canada.ca)</a> and <a href="https://www.canada.ca/en/department-finance/news/2024/09/government-announces-boldest-mortgage-reforms-in-decades-to-unlock-homeownership-for-more-canadians.html" rel="noopener" target="_blank">insured mortgage rules (Department of Finance)</a>. The calculator uses semi-annual compounding, as most Canadian fixed-rate mortgages do, and CMHC's standard premiums. Other insurers and lenders may differ slightly.</p>
+
+<h2>Minimum down payment in Canada</h2>
+<ul class="ticks">
+<li>Home price $500,000 or less: 5% of the price</li>
+<li>$500,000 to $1.5 million: 5% of the first $500,000 and 10% of the rest</li>
+<li>$1.5 million or more: 20% of the price (mortgage insurance is not available)</li>
+</ul>
+<p>So a $650,000 Surrey townhome needs at least $25,000 plus $15,000, or $40,000 down. Read more about <a href="glossary.html#down-payment">down payments</a> in my glossary.</p>
+
+<h2>How the CMHC premium works</h2>
+<p>If your down payment is under 20%, your lender needs <a href="glossary.html#cmhc-insurance">mortgage default insurance</a>. The premium is a share of your loan, and it is usually added to the mortgage rather than paid in cash:</p>
+<ul class="ticks">
+<li>80.01% to 85% of the price borrowed (15% to 19.99% down): 2.80%</li>
+<li>85.01% to 90% (10% to 14.99% down): 3.10%</li>
+<li>90.01% to 95% (5% to 9.99% down): 4.00%</li>
+<li>A 30-year <a href="glossary.html#amortization">amortization</a> adds 0.20%</li>
+</ul>
+<p>Insured mortgages are capped at 25 years, except that first-time buyers and buyers of a newly built home can choose 30 years. The home price must be under $1.5 million.</p>
+
+<h2>Common questions</h2>
+<h3>Is the CMHC premium paid up front?</h3>
+<p>Usually not. Most buyers add it to the mortgage, so it is paid off over time with interest. CMHC notes that provincial sales tax on the premium applies only in Quebec, Ontario and Saskatchewan, so it does not apply to a home in Surrey.</p>
+<h3>Why is my bank's payment a little different?</h3>
+<p>Lenders round differently, may use a different insurer, and may quote a variable rate that does not compound the same way. Treat this result as a ballpark and get the exact figure from your lender.</p>
+<h3>Does 20% down avoid mortgage insurance?</h3>
+<p>Yes. With 20% or more down, a regular bank mortgage normally does not need default insurance, so there is no premium. You still have to pass the <a href="glossary.html#stress-test">mortgage stress test</a>.</p>
+<h3>What does accelerated bi-weekly mean?</h3>
+<p>You pay half your monthly payment every two weeks. That works out to one extra monthly payment a year, which pays the mortgage down faster.</p>
+
+<h2>Other tools for Surrey buyers</h2>
+<ul class="ticks">
+<li><a href="ptt-calculator.html">BC property transfer tax calculator</a>, for the tax you pay in cash on completion day</li>
+<li><a href="post-pre-qualification-vs-pre-approval.html">Pre-qualification vs pre-approval</a>, the next step once you know your budget</li>
+<li><a href="glossary.html">BC real estate glossary</a>, plain-English terms</li>
+</ul>
+
+<h2>Buying your first home in Surrey?</h2>
+<p>Contact me and we will go over your budget, including the down payment, CMHC premium, property transfer tax and the other <a href="buy.html">buying costs</a>.</p>
+<p class="callout">This calculator is general information only, not financial or mortgage advice, and it is not a rate quote or approval. Your actual payment depends on your lender, your rate and your situation. Talk to a lender or mortgage broker, and contact me about buying in Surrey.</p>
+<p><a class="btn" href="contact.html">Contact Kartar</a></p>
+</article>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<div class="footer-logo"><img src="zolo-logo.png" alt="Zolo Realty" width="160" height="51"></div>
+<p><strong>Kartar Dhaul PREC*</strong><br>REALTOR&reg; with Zolo Realty<br>Serving Surrey, BC</p>
+<p><a href="tel:+17789550703">778-955-0703</a><br><a href="mailto:dhaulkartar@gmail.com">dhaulkartar@gmail.com</a></p>
+</div>
+<div>
+<p><strong>Pages</strong></p>
+<ul class="footer-nav">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="buy.html">Buy</a></li>
+<li><a href="surrey.html">Surrey</a></li>
+<li><a href="sell.html">Sell</a></li>
+<li><a href="commercial.html">Commercial</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="youtube.html">YouTube</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<p><strong>Follow along</strong></p>
+<ul class="social">
+<li><a href="https://www.youtube.com/@kartardhaulrealtor" rel="noopener" target="_blank">YouTube</a></li>
+<li><a href="#" data-social="facebook" rel="noopener" target="_blank" hidden>Facebook</a></li>
+<li><a href="#" data-social="instagram" rel="noopener" target="_blank" hidden>Instagram</a></li>
+</ul>
+</div>
+</div>
+<div class="legal">
+<p>*Personal Real Estate Corporation. Kartar Dhaul PREC* is a REALTOR&reg; with Zolo Realty.</p>
+<p>The information on this website is general in nature and is not legal, financial or tax advice. Please contact me, or a qualified professional, about your own situation.</p>
+<p>This site uses Google Analytics to count visits. Details you send through a form are used only to reply to you.</p>
+<p>&copy; <span id="year">2026</span> Kartar Dhaul PREC*. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script src="mortgage-calc.js?v=1"></script>
+<script src="main.js"></script>
+</body>
+</html>
