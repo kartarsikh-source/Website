@@ -9,9 +9,10 @@
   --green: #71bf44;
   --yellow: #fdb725;
   --orange: #f36f21;
-  --g: #8bc251;
-  --gold: #e8bd44;
-  --burnt: #d57637;
+  --g: #71bf44;
+  --gold: #fdb725;
+  --burnt: #f36f21;
+  --skyb: #48b6e2;
   --g-text: #4b861a;
   --burnt-text: #b45618;
   --ink: #10171d;
@@ -46,7 +47,7 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 8px; top: 8px; }
 :focus-visible { outline: 3px solid #004f79; outline-offset: 3px; }
 
-.stripe { height: 6px; background: linear-gradient(90deg, var(--g) 0 33.33%, var(--gold) 33.33% 66.66%, var(--burnt) 66.66% 100%); }
+.stripe { height: 6px; background: linear-gradient(90deg, var(--blue) 0 20%, var(--skyb) 20% 40%, var(--g) 40% 60%, var(--gold) 60% 80%, var(--burnt) 80% 100%); }
 
 /* Header */
 .site-header { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
@@ -159,7 +160,7 @@ article.post h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 .vcard:hover, .vcard[aria-current="true"] { border-color: var(--blue); background: var(--soft); }
 
 /* Footer */
-.site-footer { border-top: 6px solid var(--g); border-image: linear-gradient(90deg, var(--g) 0 33.33%, var(--gold) 33.33% 66.66%, var(--burnt) 66.66% 100%) 1; padding: 56px 0 32px; background: #fff; font-size: .95rem; }
+.site-footer { border-top: 6px solid var(--g); border-image: linear-gradient(90deg, var(--blue) 0 20%, var(--skyb) 20% 40%, var(--g) 40% 60%, var(--gold) 60% 80%, var(--burnt) 80% 100%) 1; padding: 56px 0 32px; background: #fff; font-size: .95rem; }
 .footer-grid { display: grid; gap: 30px; grid-template-columns: 1fr; }
 .footer-logo { padding: 0; background: #fff; margin-bottom: 14px; }
 .footer-logo img { width: 156px; height: auto; display: block; }
@@ -220,6 +221,7 @@ article.post h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 @keyframes ride { from { top: 16px; } to { top: calc(100% - 28px); } }
 .shead { display: grid; gap: 14px; margin-bottom: 36px; }
 .shead h2 { margin: 0; }
+.shead h2::after { content: ""; display: block; width: 64px; height: 6px; border-radius: 3px; margin-top: 14px; background: linear-gradient(90deg, var(--skyb) 0 50%, var(--gold) 50% 100%); }
 .shead p { color: var(--muted); max-width: 52ch; font-size: 1.1rem; margin: 0; }
 .videos { display: grid; gap: 16px; grid-template-columns: 1fr; }
 .vid { text-decoration: none; display: block; border-radius: 22px; background: #fff; overflow: hidden; border: 1px solid var(--line); transition: transform .25s; color: var(--ink); }
