@@ -282,3 +282,45 @@ article.post h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 }
 @media (max-width: 380px) { .brand { font-size: 1.2rem; } .btn-call { padding: 0 12px; } .menu-btn { padding: 0 12px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Per-page accent colours: each nav tab has its own Zolo colour */
+:root { --accent: #0078b4; --accent-ink: #fff; --accent-text: #006fa8; --accent-hi: #7cc8ee; }
+body:has(.main-nav a[href="about.html"][aria-current="page"]) { --accent: #48b6e2; --accent-ink: #10171d; --accent-text: #0b6e99; --accent-hi: #48b6e2; }
+body:has(.main-nav a[href="buy.html"][aria-current="page"]) { --accent: #71bf44; --accent-ink: #10171d; --accent-text: #4b861a; --accent-hi: #71bf44; }
+body:has(.main-nav a[href="surrey.html"][aria-current="page"]) { --accent: #fdb725; --accent-ink: #10171d; --accent-text: #8a6100; --accent-hi: #fdb725; }
+body:has(.main-nav a[href="sell.html"][aria-current="page"]) { --accent: #f36f21; --accent-ink: #10171d; --accent-text: #b45618; --accent-hi: #f36f21; }
+body:has(.main-nav a[href="blog.html"][aria-current="page"]) { --accent: #48b6e2; --accent-ink: #10171d; --accent-text: #0b6e99; --accent-hi: #48b6e2; }
+body:has(.main-nav a[href="youtube.html"][aria-current="page"]) { --accent: #71bf44; --accent-ink: #10171d; --accent-text: #4b861a; --accent-hi: #71bf44; }
+body:has(.main-nav a[href="contact.html"][aria-current="page"]) { --accent: #f36f21; --accent-ink: #10171d; --accent-text: #b45618; --accent-hi: #f36f21; }
+body:has(.main-nav a[href="commercial.html"][aria-current="page"]) { --accent: #fdb725; --accent-ink: #10171d; --accent-text: #8a6100; --accent-hi: #fdb725; }
+.site-header { border-bottom: 3px solid var(--accent); }
+.main-nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+.main-nav a[href="index.html"]:hover { background: #cfe7f3; }
+.main-nav a[href="about.html"]:hover { background: #d6eff9; }
+.main-nav a[href="buy.html"]:hover { background: #dff1d4; }
+.main-nav a[href="surrey.html"]:hover { background: #fdeec4; }
+.main-nav a[href="sell.html"]:hover { background: #fcdcc8; }
+.main-nav a[href="commercial.html"]:hover { background: #fdeec4; }
+.main-nav a[href="blog.html"]:hover { background: #d6eff9; }
+.main-nav a[href="youtube.html"]:hover { background: #dff1d4; }
+.main-nav a[href="contact.html"]:hover { background: #fcdcc8; }
+.hero h1::after { content: ""; display: block; width: 84px; height: 7px; border-radius: 4px; margin-top: 20px; background: var(--accent-hi); }
+.hero.home h1::after { background: linear-gradient(90deg, #48b6e2 0 25%, #71bf44 25% 50%, #fdb725 50% 75%, #f36f21 75% 100%); }
+section.block .wrap > h2::after, .cta-band h2::after { content: ""; display: block; width: 64px; height: 6px; border-radius: 3px; margin-top: 14px; background: var(--accent); }
+.cta-band h2::after { background: var(--accent-hi); }
+.shead h2::after { background: var(--accent); }
+.hero.home ~ section .shead h2::after { background: linear-gradient(90deg, #48b6e2 0 50%, #fdb725 50% 100%); }
+article.post h2 { border-left: 6px solid var(--accent); padding-left: 14px; }
+section.block .wrap > h3 { border-left: 5px solid var(--accent); padding-left: 12px; }
+section.block .grid > .card:nth-child(5n+1) { border-top-color: #0078b4; }
+section.block .grid > .card:nth-child(5n+2) { border-top-color: #71bf44; }
+section.block .grid > .card:nth-child(5n+3) { border-top-color: #f36f21; }
+section.block .grid > .card:nth-child(5n+4) { border-top-color: #fdb725; }
+section.block .grid > .card:nth-child(5n+5) { border-top-color: #48b6e2; }
+section.block .grid > .card:nth-child(5n+1) h3 { color: #006fa8; }
+section.block .grid > .card:nth-child(5n+2) h3 { color: #4b861a; }
+section.block .grid > .card:nth-child(5n+3) h3 { color: #b45618; }
+section.block .grid > .card:nth-child(5n+4) h3 { color: #8a6100; }
+section.block .grid > .card:nth-child(5n+5) h3 { color: #0b6e99; }
+ul.ticks li::before { background: var(--accent); }
+.calc-result { border-left-color: var(--accent); }
