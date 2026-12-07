@@ -324,3 +324,13 @@ section.block .grid > .card:nth-child(5n+4) h3 { color: #8a6100; }
 section.block .grid > .card:nth-child(5n+5) h3 { color: #0b6e99; }
 ul.ticks li::before { background: var(--accent); }
 .calc-result { border-left-color: var(--accent); }
+
+/* Calculator tabs (Buy page) */
+.calc-tabs { padding-bottom: 8px; }
+.calc-tabs .calc { margin: 0; }
+.calc-tabs [hidden] { display: none; }
+.calc-tabs .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 16px; }
+.calc-tabs [role="tab"] { font: inherit; font-weight: 700; font-size: .92rem; cursor: pointer; border: 2px solid transparent; border-radius: 14px; padding: 10px 8px; text-align: center; background: var(--soft); color: var(--ink); }
+.calc-tabs [role="tab"]:hover { border-color: var(--accent); }
+.calc-tabs [role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+.calc-tabs [role="tab"]:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
