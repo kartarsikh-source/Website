@@ -53,14 +53,14 @@
 </div>
 <div class="card calc-tabs">
 <h2 class="calc-title">Home buyer calculators</h2>
-<div class="tabs" role="tablist" aria-label="Choose a calculator">
-<button type="button" role="tab" id="tab-ptt" aria-controls="panel-ptt" aria-selected="true">Transfer tax</button>
-<button type="button" role="tab" id="tab-mortgage" aria-controls="panel-mortgage" aria-selected="false" tabindex="-1">Mortgage</button>
-<button type="button" role="tab" id="tab-afford" aria-controls="panel-afford" aria-selected="false" tabindex="-1">Affordability</button>
-<button type="button" role="tab" id="tab-closing" aria-controls="panel-closing" aria-selected="false" tabindex="-1">Closing costs</button>
+<div class="tabs">
+<button type="button" id="tab-ptt" aria-controls="panel-ptt" aria-pressed="true">Transfer tax</button>
+<a class="tab-link" href="mortgage-calculator.html">Mortgage <span aria-hidden="true">&rarr;</span></a>
+<a class="tab-link" href="affordability-calculator.html">Affordability <span aria-hidden="true">&rarr;</span></a>
+<button type="button" id="tab-closing" aria-controls="panel-closing" aria-pressed="false">Closing costs</button>
 </div>
 
-<div role="tabpanel" id="panel-ptt" aria-labelledby="tab-ptt">
+<div id="panel-ptt">
 <form class="calc ptt-calc" novalidate>
 <div class="field"><label for="mini-ptt-price">Purchase price</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-ptt-price" class="ptt-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="750,000"></div></div>
 <div class="field"><label for="mini-ptt-type">Which applies to you?</label><select id="mini-ptt-type" class="ptt-type" name="type">
@@ -73,35 +73,7 @@
 </form>
 </div>
 
-<div role="tabpanel" id="panel-mortgage" aria-labelledby="tab-mortgage" hidden>
-<form class="calc mortgage-calc" novalidate>
-<div class="field"><label for="mini-mc-price">Purchase price</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-mc-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="750,000"></div></div>
-<div class="field"><label for="mini-mc-down">Down payment (% of the price)</label><input id="mini-mc-down" name="down" type="text" enterkeyhint="done" inputmode="decimal" autocomplete="off" placeholder="10"></div>
-<div class="field"><label for="mini-mc-rate">Interest rate (%)</label><input id="mini-mc-rate" name="rate" type="text" enterkeyhint="done" inputmode="decimal" autocomplete="off" placeholder="4.5"></div>
-<div class="field"><label for="mini-mc-years">Amortization</label><select id="mini-mc-years" name="years">
-<option value="25">25 years</option>
-<option value="30">30 years</option>
-<option value="20">20 years</option>
-</select></div>
-<input type="hidden" name="downunit" value="pct"><input type="hidden" name="freq" value="monthly"><input type="hidden" name="tax" value=""><input type="hidden" name="strata" value=""><input type="hidden" name="heat" value="">
-<div class="calc-result mc-result" role="status" aria-live="polite"></div>
-<a class="btn btn-outline" href="mortgage-calculator.html">Find out more</a>
-</form>
-</div>
-
-<div role="tabpanel" id="panel-afford" aria-labelledby="tab-afford" hidden>
-<form class="calc afford-calc" novalidate>
-<div class="field"><label for="mini-ac-income">Household income per year (before tax)</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-ac-income" name="income" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="120,000"></div></div>
-<div class="field"><label for="mini-ac-debts">Other debt payments per month</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-ac-debts" name="debts" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="0"></div></div>
-<div class="field"><label for="mini-ac-down">Down payment</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-ac-down" name="down" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="60,000"></div></div>
-<div class="field"><label for="mini-ac-rate">Interest rate you expect (%)</label><input id="mini-ac-rate" name="rate" type="text" enterkeyhint="done" inputmode="decimal" autocomplete="off" placeholder="4.5"></div>
-<input type="hidden" name="years" value="25"><input type="hidden" name="tax" value="3,000"><input type="hidden" name="heat" value="100"><input type="hidden" name="strata" value="0"><input type="hidden" name="floor" value="5.25">
-<div class="calc-result ac-result" role="status" aria-live="polite"></div>
-<a class="btn btn-outline" href="affordability-calculator.html">Find out more</a>
-</form>
-</div>
-
-<div role="tabpanel" id="panel-closing" aria-labelledby="tab-closing" hidden>
+<div id="panel-closing" hidden>
 <form class="calc closing-calc" novalidate>
 <div class="field"><label for="mini-cc-price">Purchase price</label><div class="money-input"><span aria-hidden="true">$</span><input id="mini-cc-price" name="price" type="text" enterkeyhint="done" inputmode="numeric" autocomplete="off" placeholder="750,000"></div></div>
 <div class="field"><label for="mini-cc-type">Property transfer tax</label><select id="mini-cc-type" name="type">
@@ -207,8 +179,6 @@
 </div>
 </footer>
 <script src="ptt-calc.js?v=2"></script>
-<script src="mortgage-calc.js?v=1"></script>
-<script src="afford-calc.js?v=1"></script>
 <script src="closing-calc.js?v=1"></script>
 <script src="calc-tabs.js?v=1"></script>
 <script src="main.js"></script>
