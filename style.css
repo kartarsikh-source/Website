@@ -343,3 +343,10 @@ ul.ticks li::before { background: var(--accent); }
 .calc-tabs .panels > div { grid-area: 1 / 1; }
 .calc-tabs .panels > [hidden] { display: block; visibility: hidden; }
 .calc-tabs .calc-note { font-size: .68rem; line-height: 1.4; margin: 10px 0 0; }
+
+/* Home page search bar */
+.search-band { background: #fff; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.search-band label { position: absolute; left: -999px; }
+.hs-row { display: flex; gap: 6px; max-width: 640px; margin: 0 auto; padding: 5px; background: #f5f5f7; border: 1.5px solid #0071e3; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.1); }
+.hs-row input { flex: 1; min-width: 0; border: 0; border-radius: 999px; font: inherit; color: var(--ink); padding: 0 14px 0 44px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") no-repeat 14px center / 20px 20px; }
+.hs-row button { border: 0; border-radius: 999px; background: #0071e3; color: #fff; font: inherit; font-weight: 600; min-height: 44px; padding: 0 24px; cursor: pointer; }

@@ -15,6 +15,7 @@ if (typeof module !== "undefined") { module.exports = { search: searchPages }; }
   var count = document.getElementById("count");
   if (!input || !box) { return; }
   var pages = [];
+  input.value = new URLSearchParams(window.location.search).get("q") || "";
 
   function show() {
     var q = input.value.trim();
