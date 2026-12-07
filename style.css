@@ -337,3 +337,9 @@ ul.ticks li::before { background: var(--accent); }
 .calc-tabs .tabs :focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
 .hero .calc-tabs .tab-link { color: var(--ink); }
 .calc-tabs input[type="checkbox"] { width: auto; display: inline-block; margin: 0 8px 0 0; vertical-align: middle; }
+
+/* Same card height on both tabs */
+.calc-tabs .panels { display: grid; }
+.calc-tabs .panels > div { grid-area: 1 / 1; }
+.calc-tabs .panels > [hidden] { display: block; visibility: hidden; }
+.calc-tabs .calc-note { font-size: .68rem; line-height: 1.4; margin: 10px 0 0; }
