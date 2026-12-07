@@ -1,7 +1,7 @@
 @font-face { font-family: "Figtree"; src: url("fonts/figtree-latin.woff2") format("woff2"); font-weight: 300 900; font-style: normal; font-display: swap; }
 
 :root {
-  --blue: #0078b4;
+  --blue: #007cbb;
   --blue-btn: #0078b4;
   --blue-text: #006fa8;
   --deep: #00476b;
@@ -47,13 +47,13 @@ p { margin: 0 0 1em; }
 .skip:focus { left: 8px; top: 8px; }
 :focus-visible { outline: 3px solid #004f79; outline-offset: 3px; }
 
-.stripe { height: 6px; background: linear-gradient(90deg, var(--blue) 0 20%, var(--skyb) 20% 40%, var(--g) 40% 60%, var(--gold) 60% 80%, var(--burnt) 80% 100%); }
+.stripe { height: 8px; background: linear-gradient(90deg, var(--blue) 0 20%, var(--skyb) 20% 40%, var(--g) 40% 60%, var(--gold) 60% 80%, var(--burnt) 80% 100%); }
 
 /* Header */
 .site-header { background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
 .brand { font-weight: 900; font-size: 1.4rem; letter-spacing: -.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.brand span { color: var(--blue); }
+.brand span { color: #008fd5; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
 .menu-btn { min-height: 44px; padding: 0 16px; background: transparent; border: 1px solid var(--line); border-radius: 999px; font: inherit; font-weight: 700; font-size: .95rem; color: var(--ink); cursor: pointer; }
 .main-nav { display: none; border-top: 1px solid var(--line); }
@@ -284,7 +284,7 @@ article.post h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* Per-page accent colours: each nav tab has its own Zolo colour */
-:root { --accent: #0078b4; --accent-ink: #fff; --accent-text: #006fa8; --accent-hi: #7cc8ee; }
+:root { --accent: #008fd5; --accent-ink: #10171d; --accent-text: #006fa8; --accent-hi: #7cc8ee; }
 body:has(.main-nav a[href="about.html"][aria-current="page"]) { --accent: #48b6e2; --accent-ink: #10171d; --accent-text: #0b6e99; --accent-hi: #48b6e2; }
 body:has(.main-nav a[href="buy.html"][aria-current="page"]) { --accent: #71bf44; --accent-ink: #10171d; --accent-text: #4b861a; --accent-hi: #71bf44; }
 body:has(.main-nav a[href="surrey.html"][aria-current="page"]) { --accent: #fdb725; --accent-ink: #10171d; --accent-text: #8a6100; --accent-hi: #fdb725; }
@@ -295,7 +295,7 @@ body:has(.main-nav a[href="contact.html"][aria-current="page"]) { --accent: #f36
 body:has(.main-nav a[href="commercial.html"][aria-current="page"]) { --accent: #fdb725; --accent-ink: #10171d; --accent-text: #8a6100; --accent-hi: #fdb725; }
 .site-header { border-bottom: 3px solid var(--accent); }
 .main-nav a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
-.main-nav a[href="index.html"]:hover { background: #cfe7f3; }
+.main-nav a[href="index.html"]:hover { background: #cde9f8; }
 .main-nav a[href="about.html"]:hover { background: #d6eff9; }
 .main-nav a[href="buy.html"]:hover { background: #dff1d4; }
 .main-nav a[href="surrey.html"]:hover { background: #fdeec4; }
