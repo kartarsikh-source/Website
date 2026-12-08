@@ -21,6 +21,19 @@ var SETTINGS = {
     });
   }
 
+  // YouTube videos: load the player only when tapped
+  document.querySelectorAll("a.yt-lite").forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + a.getAttribute("data-id") + "?autoplay=1";
+      f.title = a.getAttribute("data-title");
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+    });
+  });
+
   // Year in footer
   var y = document.getElementById("year");
   if (y) { y.textContent = new Date().getFullYear(); }
