@@ -90,6 +90,7 @@ var SETTINGS = {
       fetch(SETTINGS.FORM_URL, { method: "POST", mode: "no-cors", body: data })
         .then(function () {
           form.reset();
+          if (window.gtag) { window.gtag("event", "generate_lead"); } // count the lead in Analytics
           show("ok", "Thank you! I've got your message and will reply within 24 hours.");
         })
         .catch(function () {
