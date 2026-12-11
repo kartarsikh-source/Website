@@ -5,8 +5,8 @@ var SETTINGS = {
   // Paste your Facebook and Instagram page links between the quotes
   FACEBOOK_URL: "https://www.facebook.com/profile.php?id=100085641036532",
   INSTAGRAM_URL: "https://www.instagram.com/kartardhaulprec/",
-  // Google Analytics ID, looks like G-XXXXXXXXXX (leave empty until you have it)
-  GA_ID: "G-VQLXD7HY0M"
+  // Cloudflare Web Analytics token (public, no cookies)
+  CF_TOKEN: "4a0b72e09a4a4bb6bb733da38b120c77"
 };
 /* ===== END SETTINGS ===== */
 
@@ -45,27 +45,38 @@ var SETTINGS = {
     if (url) { a.href = url; a.hidden = false; }
   });
 
-  // Google Analytics (only loads if an ID is set)
-  if (SETTINGS.GA_ID) {
+  // Cloudflare Web Analytics
+  if (SETTINGS.CF_TOKEN) {
     var s = document.createElement("script");
-    s.async = true;
-    s.src = "https://www.googletagmanager.com/gtag/js?id=" + SETTINGS.GA_ID;
+    s.type = "module";
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: SETTINGS.CF_TOKEN }));
     document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag("js", new Date());
-    window.gtag("config", SETTINGS.GA_ID);
   }
 
-  // Lead source: utm_source, else referrer, else direct
-  function leadSource() {
-    var p = new URLSearchParams(window.location.search);
-    if (p.get("utm_source")) { return p.get("utm_source"); }
-    if (document.referrer) {
-      try { return new URL(document.referrer).hostname; } catch (e) { return "referral"; }
+  // Posts saved before the switch still name Google Analytics in the footer
+  document.querySelectorAll(".legal p").forEach(function (p) {
+    p.textContent = p.textContent.replace("uses Google Analytics to count visits", "uses Cloudflare Web Analytics to count visits, without cookies");
+  });
+
+  // Lead source and page: remember how the visitor first arrived
+  function arrival() {
+    var tag = new URLSearchParams(window.location.search).get("utm_source");
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("arrival")); } catch (e) {}
+    if (saved && !tag) { return saved; }
+    var source = tag;
+    if (!source && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname;
+        if (host !== window.location.hostname) { source = host; }
+      } catch (e) { source = "referral"; }
     }
-    return "direct";
+    var a = { source: source || "direct", page: window.location.pathname.split("/").pop() || "index.html" };
+    try { sessionStorage.setItem("arrival", JSON.stringify(a)); } catch (e) {}
+    return a;
   }
+  var first = arrival();
 
   // Contact forms
   document.querySelectorAll("form.lead-form").forEach(function (form) {
@@ -82,15 +93,14 @@ var SETTINGS = {
         return;
       }
       var data = new URLSearchParams(new FormData(form));
-      data.set("lead_source", leadSource());
-      data.set("page", window.location.pathname.split("/").pop() || "index.html");
+      data.set("lead_source", first.source);
+      data.set("page", first.page);
 
       submit.disabled = true;
       submit.textContent = "Sending…";
       fetch(SETTINGS.FORM_URL, { method: "POST", mode: "no-cors", body: data })
         .then(function () {
           form.reset();
-          if (window.gtag) { window.gtag("event", "generate_lead"); } // count the lead in Analytics
           show("ok", "Thank you! I've got your message and will reply within 24 hours.");
         })
         .catch(function () {
