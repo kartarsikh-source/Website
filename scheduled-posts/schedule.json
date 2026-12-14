@@ -46,5 +46,13 @@
     "card_classes": "card c3",
     "card_title": "The BC home flipping tax: what it means if you sell early",
     "card_text": "The BC home flipping tax explained: the 20% rate within 365 days, how it drops to zero at 730 days, the $20,000 deduction, pre-sale assignments and exemptions."
+  },
+  {
+    "queue": 101,
+    "date": "2027-02-25",
+    "file": "post-court-ordered-sale-bc.html",
+    "card_classes": "card c4",
+    "card_title": "Court-ordered sales in BC: how the process works",
+    "card_text": "The steps from petition to completion, including the redemption period, court approval and sealed bids."
   }
 ]
