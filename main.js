@@ -5,8 +5,8 @@ var SETTINGS = {
   // Paste your Facebook and Instagram page links between the quotes
   FACEBOOK_URL: "https://www.facebook.com/profile.php?id=100085641036532",
   INSTAGRAM_URL: "https://www.instagram.com/kartardhaulprec/",
-  // Cloudflare Web Analytics token (public, no cookies)
-  CF_TOKEN: "4a0b72e09a4a4bb6bb733da38b120c77"
+  // Google Analytics measurement ID
+  GA_ID: "G-VQLXD7HY0M"
 };
 /* ===== END SETTINGS ===== */
 
@@ -45,18 +45,21 @@ var SETTINGS = {
     if (url) { a.href = url; a.hidden = false; }
   });
 
-  // Cloudflare Web Analytics
-  if (SETTINGS.CF_TOKEN) {
+  // Google Analytics
+  if (SETTINGS.GA_ID) {
     var s = document.createElement("script");
-    s.type = "module";
-    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
-    s.setAttribute("data-cf-beacon", JSON.stringify({ token: SETTINGS.CF_TOKEN }));
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + SETTINGS.GA_ID;
     document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag("js", new Date());
+    window.gtag("config", SETTINGS.GA_ID);
   }
 
-  // Posts saved before the switch still name Google Analytics in the footer
+  // Any page saved before this change still names Cloudflare in the footer
   document.querySelectorAll(".legal p").forEach(function (p) {
-    p.textContent = p.textContent.replace("uses Google Analytics to count visits", "uses Cloudflare Web Analytics to count visits, without cookies");
+    p.textContent = p.textContent.replace("uses Cloudflare Web Analytics to count visits, without cookies", "uses Google Analytics to count visits");
   });
 
   // Lead source and page: remember how the visitor first arrived
