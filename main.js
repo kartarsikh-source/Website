@@ -34,6 +34,57 @@ var SETTINGS = {
     });
   });
 
+  // Visible breadcrumbs: built from the page's own BreadcrumbList data when it has one
+  (function () {
+    var main = document.getElementById("main");
+    var file = window.location.pathname.split("/").pop() || "index.html";
+    if (!main || file === "index.html" || file === "404.html" || document.querySelector(".crumbs")) { return; }
+    var trail = null;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
+      try {
+        var d = JSON.parse(s.textContent);
+        (d["@graph"] || [d]).forEach(function (n) {
+          if (n["@type"] === "BreadcrumbList") {
+            trail = n.itemListElement.map(function (i) {
+              return { name: i.name, href: String(i.item).replace(/^https:\/\/kartardhaul\.ca\//, "") || "index.html" };
+            });
+          }
+        });
+      } catch (e) {}
+    });
+    if (!trail) {
+      var names = { "buyers-hub.html": "Buyers hub", "search.html": "Search", "market.html": "Market information" };
+      var cur = document.querySelector('.main-nav a[aria-current="page"]');
+      var label = names[file] || (cur && cur.textContent) || "";
+      if (!label) { return; }
+      trail = [{ name: "Home", href: "index.html" }];
+      if (file === "buyers-hub.html") { trail.push({ name: "Buy", href: "buy.html" }); }
+      trail.push({ name: label, href: file });
+    }
+    var nav = document.createElement("nav");
+    nav.className = "crumbs";
+    nav.setAttribute("aria-label", "Breadcrumb");
+    var wrap = document.createElement("div");
+    wrap.className = "wrap";
+    var ol = document.createElement("ol");
+    trail.forEach(function (t, i) {
+      var li = document.createElement("li");
+      if (i === trail.length - 1) {
+        li.textContent = t.name;
+        li.setAttribute("aria-current", "page");
+      } else {
+        var a = document.createElement("a");
+        a.href = t.href;
+        a.textContent = t.name;
+        li.appendChild(a);
+      }
+      ol.appendChild(li);
+    });
+    wrap.appendChild(ol);
+    nav.appendChild(wrap);
+    main.parentNode.insertBefore(nav, main);
+  })();
+
   // Year in footer
   var y = document.getElementById("year");
   if (y) { y.textContent = new Date().getFullYear(); }

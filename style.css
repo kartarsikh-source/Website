@@ -364,3 +364,10 @@ ul.ticks li::before { background: var(--accent); }
 .yt-lite span { position: absolute; top: 50%; left: 50%; width: 68px; height: 48px; margin: -24px 0 0 -34px; border-radius: 12px; background: rgba(0,0,0,.75); }
 .yt-lite span::after { content: ""; position: absolute; top: 14px; left: 27px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
 .yt-lite:hover span, .yt-lite:focus span { background: #c00; }
+
+/* Breadcrumbs */
+.crumbs { background: var(--soft); border-bottom: 1px solid var(--line); font-size: .9rem; }
+.crumbs ol { list-style: none; margin: 0; padding: 10px 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.crumbs li { color: var(--ink); padding: 6px 0; }
+.crumbs li + li::before { content: "\203A"; margin-right: 8px; color: #5b6b78; }
+.crumbs a { display: inline-block; }
