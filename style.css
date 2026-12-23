@@ -371,3 +371,9 @@ ul.ticks li::before { background: var(--accent); }
 .crumbs li { color: var(--ink); padding: 6px 0; }
 .crumbs li + li::before { content: "\203A"; margin-right: 8px; color: #5b6b78; }
 .crumbs a { display: inline-block; }
+
+/* Whole card is clickable (Surrey page) */
+.card-link { position: relative; transition: transform .2s; }
+.card-link h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.card-link:hover { transform: translateY(-3px); }
+.card-link .card-more { color: var(--blue-text); text-decoration: underline; }
