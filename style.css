@@ -382,3 +382,11 @@ ul.ticks li::before { background: var(--accent); }
 .langs{background:var(--soft)}.langs .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px;justify-content:flex-end}
 .langs a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--blue);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
 .langs [aria-current]{background:var(--blue-btn);color:#fff}
+
+/* Home: Punjabi and Hindi buttons */
+@font-face{font-family:"Noto Sans Gurmukhi";src:url("fonts/gurmukhi.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0A00-0A7F,U+0964-0965,U+200C-200D}
+@font-face{font-family:"Noto Sans Devanagari";src:url("fonts/devanagari.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0900-097F,U+200C-200D}
+.readin{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero .readin a{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:4px 40px;border-radius:999px;background:var(--yellow);color:var(--ink);font-family:"Noto Sans Gurmukhi","Noto Sans Devanagari",var(--head);font-weight:800;font-size:1.6rem;line-height:1.5;text-decoration:none}
+.hero .readin a:hover{background:#ffd06b}
+@media(max-width:719px){.hero .readin a{flex:1 1 140px;padding:4px 12px;font-size:1.45rem;min-height:56px}}
