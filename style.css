@@ -377,3 +377,8 @@ ul.ticks li::before { background: var(--accent); }
 .card-link h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
 .card-link:hover { transform: translateY(-3px); }
 .card-link .card-more { color: var(--blue-text); text-decoration: underline; }
+
+/* Language links (About, Punjabi, Hindi) */
+.langs{background:var(--soft)}.langs .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px;justify-content:flex-end}
+.langs a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--blue);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer}
+.langs [aria-current]{background:var(--blue-btn);color:#fff}
