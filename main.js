@@ -85,6 +85,25 @@ var SETTINGS = {
     main.parentNode.insertBefore(nav, main);
   })();
 
+  // WhatsApp buttons: one floating on every page, and one beside "Text me" on Contact
+  (function () {
+    var page = document.title.split("|")[0].trim();
+    var url = "https://wa.me/17789550703?text=" + encodeURIComponent("Hi Kartar, I'm on your website (" + page + ") and have a question.");
+    function make(cls) {
+      var w = document.createElement("a");
+      w.className = cls;
+      w.href = url;
+      w.target = "_blank";
+      w.rel = "noopener";
+      w.textContent = "WhatsApp";
+      return w;
+    }
+    document.querySelectorAll('a.btn[href^="sms:"]').forEach(function (a) {
+      a.parentNode.insertBefore(make("btn btn-wa"), a.nextSibling);
+    });
+    document.body.appendChild(make("btn btn-wa wa-float"));
+  })();
+
   // Year in footer
   var y = document.getElementById("year");
   if (y) { y.textContent = new Date().getFullYear(); }

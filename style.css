@@ -390,3 +390,11 @@ ul.ticks li::before { background: var(--accent); }
 .hero .readin a{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:4px 40px;border-radius:999px;background:var(--yellow);color:var(--ink);font-family:"Noto Sans Gurmukhi","Noto Sans Devanagari",var(--head);font-weight:800;font-size:1.6rem;line-height:1.5;text-decoration:none}
 .hero .readin a:hover{background:#ffd06b}
 @media(max-width:719px){.hero .readin a{flex:1 1 140px;padding:4px 12px;font-size:1.45rem;min-height:56px}}
+
+/* WhatsApp buttons (added by main.js) */
+.btn.btn-wa { background: #0b6e4f; border-color: #0b6e4f; color: #fff; }
+.btn.btn-wa:hover { background: #095a41; border-color: #095a41; color: #fff; }
+.btn.wa-float { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40; min-height: 48px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+/* room so the floating button never covers the last footer line */
+body { padding-bottom: 76px; }
+@media print { .wa-float { display: none; } }
