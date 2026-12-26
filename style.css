@@ -398,3 +398,8 @@ ul.ticks li::before { background: var(--accent); }
 /* room so the floating button never covers the last footer line */
 body { padding-bottom: 76px; }
 @media print { .wa-float { display: none; } }
+
+/* Any card with a linked title: pops up on hover and is clickable anywhere */
+.card:has(h3 a) { position: relative; transition: transform .2s; }
+.card:has(h3 a):hover { transform: translateY(-3px); }
+.card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
