@@ -3,17 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Surrey, BC Neighbourhoods for Home Buyers | Kartar Dhaul, REALTOR</title>
-<meta name="description" content="A quick overview of Surrey neighbourhoods: Cloverdale, Newton, South Surrey, Fleetwood, Guildford and Whalley. Contact Kartar Dhaul, Surrey REALTOR.">
+<title>Surrey BC Neighbourhoods: Map and Comparison | Kartar Dhaul</title>
+<meta name="description" content="See a map of Surrey, BC neighbourhoods and compare Cloverdale, Newton, South Surrey, Fleetwood, Guildford and Whalley by transit, home types and fit.">
 <link rel="canonical" href="https://kartardhaul.ca/surrey.html">
 <meta name="theme-color" content="#008fd5">
-<meta property="og:title" content="Surrey, BC Neighbourhoods for Home Buyers | Kartar Dhaul, REALTOR">
-<meta property="og:description" content="A quick overview of Surrey neighbourhoods: Cloverdale, Newton, South Surrey, Fleetwood, Guildford and Whalley. Contact Kartar Dhaul, Surrey REALTOR.">
+<meta property="og:title" content="Surrey BC Neighbourhoods: Map and Comparison | Kartar Dhaul">
+<meta property="og:description" content="See a map of Surrey, BC neighbourhoods and compare Cloverdale, Newton, South Surrey, Fleetwood, Guildford and Whalley by transit, home types and fit.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kartardhaul.ca/surrey.html">
 <meta property="og:locale" content="en_CA">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<style>
+.maprow { display: grid; gap: 28px; }
+.smap { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border: 1px solid var(--line); border-radius: 22px; font-family: var(--head); }
+.smap .ar { stroke: #fff; stroke-width: 6; stroke-linejoin: round; }
+.smap a:hover .ar, .smap a:focus-visible .ar { stroke: var(--deep); }
+.smap a:focus { outline: none; }
+.smap .road, .smap .line, .smap .st { pointer-events: none; }
+.smap .road { fill: none; stroke: #7b8791; stroke-width: 5; }
+.smap .line { fill: none; stroke: var(--blue); stroke-width: 10; }
+.smap .fut { stroke-dasharray: 16 10; }
+.smap .st { fill: #fff; stroke: var(--deep); stroke-width: 6; }
+.smap .new { stroke: var(--burnt); }
+.smap text { text-anchor: middle; pointer-events: none; }
+.smap .nm { font-weight: 900; font-size: 37px; fill: var(--ink); }
+.smap .w { font-weight: 700; font-size: 30px; fill: #00567f; }
+.smap .o { font-weight: 700; font-size: 30px; fill: #4a5560; }
+.key { list-style: none; margin: 0 0 1.4em; padding: 0; }
+.key li { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.key svg { flex: none; }
+.cmp { width: 100%; border-collapse: collapse; background: #fff; }
+.cmp thead th { text-align: left; padding: 12px 14px; border-bottom: 3px solid var(--accent); }
+.cmp tbody th { text-align: left; font-size: 1.1rem; width: 23%; }
+.cmp tbody th i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 8px; border: 1px solid #8b98a3; vertical-align: -1px; }
+.cmp small { display: block; font-weight: 400; font-size: .85rem; color: var(--muted); }
+.cmp tbody th, .cmp td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.cmp td b { display: none; }
+@media (min-width: 900px) { .maprow { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 56px; align-items: center; } }
+@media (max-width: 719px) {
+  .cmp thead { position: absolute; left: -9999px; }
+  .cmp, .cmp tbody, .cmp tr, .cmp tbody th, .cmp td { display: block; width: auto; }
+  .cmp { background: none; }
+  .cmp tr { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; }
+  .cmp tbody th, .cmp td { padding: 4px 0; border: 0; }
+  .cmp td b { display: block; font-size: .85rem; color: var(--muted); }
+}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "RealEstateAgent",
+   "@id": "https://kartardhaul.ca/#agent",
+   "name": "Kartar Dhaul PREC*",
+   "url": "https://kartardhaul.ca/",
+   "telephone": "+1-778-955-0703",
+   "email": "dhaulkartar@gmail.com",
+   "areaServed": {
+    "@type": "City",
+    "name": "Surrey, BC"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kartardhaul.ca/surrey.html",
+   "url": "https://kartardhaul.ca/surrey.html",
+   "name": "Surrey BC Neighbourhoods: Map and Comparison | Kartar Dhaul",
+   "description": "See a map of Surrey, BC neighbourhoods and compare Cloverdale, Newton, South Surrey, Fleetwood, Guildford and Whalley by transit, home types and fit.",
+   "inLanguage": "en-CA",
+   "dateModified": "2026-12-29T00:00:00-08:00",
+   "provider": {
+    "@id": "https://kartardhaul.ca/#agent"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://kartardhaul.ca/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Surrey",
+     "item": "https://kartardhaul.ca/surrey.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,13 +134,95 @@
 <section class="hero">
 <div class="wrap">
 <p class="eyebrow">Surrey, BC</p>
-<h1>Surrey neighbourhoods at a glance</h1>
-<p class="lead">Surrey is big, and each area has its own feel. Here's a quick starting point.</p>
+<h1>Surrey, BC neighbourhoods: map and comparison</h1>
+<p class="lead">Surrey has six main areas: Whalley, Guildford, Fleetwood, Newton, Cloverdale and South Surrey. See where each one is, then compare transit and home types.</p>
+</div>
+</section>
+
+<section class="block">
+<div class="wrap maprow">
+<svg class="smap" viewBox="0 0 920 1220" role="group" aria-label="Map of Surrey neighbourhoods. Whalley is in the northwest, Guildford in the northeast, Fleetwood in the middle, Newton in the west, Cloverdale in the east and South Surrey in the south.">
+<rect width="920" height="1220" fill="#eceff1"/>
+<polygon fill="#bfe3f5" points="0,0 920,0 920,210 840,220 760,210 680,170 580,100 480,70 400,50 320,50 220,40 140,60 100,100 80,180 0,220"/>
+<polygon fill="#bfe3f5" points="0,600 80,630 200,700 280,720 240,780 180,850 110,890 70,930 110,1000 170,1050 240,1075 360,1105 480,1120 560,1200 560,1220 0,1220"/>
+<polygon fill="#eceff1" points="240,1040 480,1040 480,1120 360,1105 240,1075"/>
+<a href="post-living-in-whalley-surrey.html" aria-label="Whalley guide"><polygon class="ar" fill="#cfe8f7" points="80,180 100,100 140,60 220,40 320,50 320,240 360,240 360,320 80,320"/></a>
+<a href="post-living-in-guildford-surrey.html" aria-label="Guildford guide"><polygon class="ar" fill="#d9efcb" points="320,50 400,50 480,70 580,100 680,170 760,210 840,220 840,360 640,360 560,240 320,240"/></a>
+<a href="post-living-in-fleetwood-surrey.html" aria-label="Fleetwood guide"><polygon class="ar" fill="#fde3a7" points="360,240 560,240 640,360 640,440 400,440 400,320 360,320"/></a>
+<a href="post-living-in-newton-surrey.html" aria-label="Newton guide"><polygon class="ar" fill="#f9d3ba" points="80,320 400,320 400,440 480,440 480,720 280,720 200,700 80,630"/></a>
+<a href="post-living-in-cloverdale-surrey.html" aria-label="Cloverdale guide"><polygon class="ar" fill="#cdeae6" points="480,440 640,440 640,360 840,360 840,720 480,720"/></a>
+<a href="post-living-in-south-surrey.html" aria-label="South Surrey guide"><polygon class="ar" fill="#e4daf2" points="280,720 840,720 840,1200 560,1200 480,1120 480,1040 240,1040 240,1075 170,1050 110,1000 70,930 110,890 180,850 240,780"/></a>
+<polyline class="road" points="230,170 250,220 235,320 235,480 260,560 310,640 360,740 400,880 440,1000 510,1120 560,1200"/>
+<polyline class="line" points="125,100 220,120 233,170 250,220"/>
+<polyline class="line fut" points="250,220 310,255 400,320 480,360 540,390 720,480 780,510 880,560"/>
+<circle class="st" cx="125" cy="100" r="11"/>
+<circle class="st" cx="220" cy="120" r="11"/>
+<circle class="st" cx="233" cy="170" r="11"/>
+<circle class="st" cx="250" cy="220" r="11"/>
+<circle class="st new" cx="310" cy="255" r="11"/>
+<circle class="st new" cx="400" cy="320" r="11"/>
+<circle class="st new" cx="480" cy="360" r="11"/>
+<circle class="st new" cx="540" cy="390" r="11"/>
+<circle class="st new" cx="720" cy="480" r="11"/>
+<circle class="st new" cx="780" cy="510" r="11"/>
+<text class="w" x="480" y="28">Fraser River</text>
+<text class="w" x="65" y="760">Mud Bay</text>
+<text class="w" x="120" y="1120">Ocean</text>
+<text class="o" x="358" y="1080">White Rock</text>
+<text class="o" x="39" y="450">Delta</text>
+<text class="o" transform="translate(888 780) rotate(90)">Langley</text>
+<text class="o" x="700" y="1216" style="font-size:24px">US border</text>
+<text class="nm" x="159" y="285">Whalley</text>
+<text class="nm" x="490" y="175">Guildford</text>
+<text class="nm" x="472" y="287">Fleetwood</text>
+<text class="nm" x="345" y="530">Newton</text>
+<text class="nm" x="660" y="610">Cloverdale</text>
+<text class="nm" x="620" y="920">South Surrey</text>
+</svg>
+<div>
+<h2>Where is each neighbourhood?</h2>
+<p>Tap an area on the map to open its guide.</p>
+<ul class="key">
+<li><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M0 10h44" stroke="#007cbb" stroke-width="5"/><circle cx="22" cy="10" r="6" fill="#fff" stroke="#00476b" stroke-width="3"/></svg>SkyTrain, open today</li>
+<li><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M0 10h44" stroke="#007cbb" stroke-width="5" stroke-dasharray="8 5"/><circle cx="22" cy="10" r="6" fill="#fff" stroke="#f36f21" stroke-width="3"/></svg>SkyTrain being built, expected late 2029</li>
+<li><svg width="44" height="20" viewBox="0 0 44 20" aria-hidden="true"><path d="M0 10h44" stroke="#7b8791" stroke-width="3"/></svg>King George Boulevard</li>
+</ul>
+<p>White Rock, Delta and Langley are separate from Surrey. A listing can blur the line, so check which city the address is in.</p>
+<p class="note">Simplified sketch. Edges and locations are approximate.</p>
+</div>
+</div>
+</section>
+
+<section class="block alt">
+<div class="wrap">
+<h2>Compare the six areas</h2>
+<table class="cmp" role="table" aria-label="Surrey neighbourhoods compared by transit, home types and fit">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Area</th><th role="columnheader" scope="col">Transit</th><th role="columnheader" scope="col">Homes</th><th role="columnheader" scope="col">May suit you if</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#cfe8f7"></i><a href="post-living-in-whalley-surrey.html">Whalley</a><small>includes City Centre</small></th><td role="cell"><b>Transit</b>Four SkyTrain stations open today</td><td role="cell"><b>Homes</b>High-rise and low-rise condos, some houses and townhouses</td><td role="cell"><b>May suit you if</b>You want to walk to SkyTrain</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#d9efcb"></i><a href="post-living-in-guildford-surrey.html">Guildford</a><small>includes Fraser Heights</small></th><td role="cell"><b>Transit</b>No SkyTrain. R1 RapidBus to Surrey Central</td><td role="cell"><b>Homes</b>Condos near the mall, townhouses, houses</td><td role="cell"><b>May suit you if</b>You want shops and recreation close by, or use Highway 1</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#fde3a7"></i><a href="post-living-in-fleetwood-surrey.html">Fleetwood</a></th><td role="cell"><b>Transit</b>Three SkyTrain stations being built, expected late 2029</td><td role="cell"><b>Homes</b>Mostly houses today, plus townhouses and condos</td><td role="cell"><b>May suit you if</b>You want a mostly residential area and can live with construction</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#f9d3ba"></i><a href="post-living-in-newton-surrey.html">Newton</a><small>includes Sullivan and Panorama</small></th><td role="cell"><b>Transit</b>No SkyTrain. R1 and R6 RapidBus to the Expo Line</td><td role="cell"><b>Homes</b>A wide mix: condos, townhouses, duplexes, houses</td><td role="cell"><b>May suit you if</b>You want lots of home types to compare</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#cdeae6"></i><a href="post-living-in-cloverdale-surrey.html">Cloverdale</a><small>includes Clayton</small></th><td role="cell"><b>Transit</b>Two SkyTrain stations being built on the Clayton side, expected late 2029</td><td role="cell"><b>Homes</b>Low-rise condos, townhouses, houses</td><td role="cell"><b>May suit you if</b>You want a main street with some history</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><i style="background:#e4daf2"></i><a href="post-living-in-south-surrey.html">South Surrey</a><small>includes Semiahmoo and Grandview</small></th><td role="cell"><b>Transit</b>No SkyTrain. Bus north to City Centre</td><td role="cell"><b>Homes</b>Condos around Semiahmoo, townhouses, houses</td><td role="cell"><b>May suit you if</b>You want the beach and big parks nearby, and commute less</td></tr>
+</tbody>
+</table>
+<p class="note" style="margin-top:16px">Sources: <a href="https://www.surrey.ca/about-surrey/our-communities" rel="noopener" target="_blank">City of Surrey communities</a>, <a href="https://surreylangleyskytrain.gov.bc.ca/" rel="noopener" target="_blank">Surrey Langley SkyTrain project</a> and <a href="https://www.translink.ca/plans-and-projects/projects/bus-projects/rapidbus-projects" rel="noopener" target="_blank">TransLink RapidBus</a>. Last reviewed: December 2026.</p>
 </div>
 </section>
 
 <section class="block">
 <div class="wrap">
+<h2>My view: Surrey is changing fast</h2>
+<p>Surrey has grown fast. Compare it with 10 years ago and the change is massive. It has been my home for about six of those years.</p>
+<p>The City has a plan for what comes next. <a href="https://www.surrey.ca/sites/default/files/media/documents/BYL-21900-OCP.pdf" rel="noopener" target="_blank">Surrey 2050, the Official Community Plan</a>, was adopted in June 2026. It describes Surrey City Centre as the region's emerging "second downtown", after Vancouver, and puts City Centre first in line for new growth, followed by the town centres.</p>
+<p>BC Stats estimates put Surrey at about 597,000 people in 2021 and about 704,000 in 2026 (<a href="https://www.surrey.ca/business-economic-development/1418.aspx" rel="noopener" target="_blank">City of Surrey population page</a>). The plan expects one million by 2050.</p>
+</div>
+</section>
+
+<section class="block alt">
+<div class="wrap">
+<h2>Read the full guides</h2>
 <div class="grid two">
 <div class="card card-link"><h3><a href="post-living-in-cloverdale-surrey.html">Cloverdale</a></h3><p>A mix of newer neighbourhoods and a more community-style feel, with a historic town centre.</p><p class="card-more" aria-hidden="true">Read the Cloverdale guide</p></div>
 <div class="card c2 card-link"><h3><a href="post-living-in-newton-surrey.html">Newton</a></h3><p>A large, busy part of Surrey with a wide range of homes, from condos and townhomes to detached houses.</p><p class="card-more" aria-hidden="true">Read the Newton guide</p></div>
@@ -69,7 +235,7 @@
 <p class="note" style="margin-top:16px">These are short general descriptions, not a full guide. Let me know what matters to you, such as budget, commute or schools, and I'll help you narrow it down.</p>
 </div>
 </section>
-<section class="block alt">
+<section class="block">
 <div class="wrap">
 <h2>Common Surrey questions</h2>
 <h3>What are Surrey's main neighbourhoods?</h3>
@@ -86,7 +252,7 @@
 <p>Check the City of Surrey's planning information for zoning, area plans and development applications. Plans can change, so contact the City about anything important to your decision.</p>
 </div>
 </section>
-<section class="block">
+<section class="block alt">
 <div class="wrap">
 <h2>Related reading</h2>
 <ul class="ticks">
