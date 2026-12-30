@@ -403,3 +403,10 @@ body { padding-bottom: 76px; }
 .card:has(h3 a) { position: relative; transition: transform .2s; }
 .card:has(h3 a):hover { transform: translateY(-3px); }
 .card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
+.home-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.home-cards > div { border: 1px solid #e3e6e9; border-radius: 14px; overflow: hidden; background: #fff; }
+.home-cards img { display: block; width: 100%; }
+.home-cards p { margin: 0; padding: 10px 14px; line-height: 1.35; }
+.home-cards strong, .home-cards span { display: block; }
+.home-cards span { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+@media (max-width: 719px) { .home-cards { grid-template-columns: repeat(2, 1fr); gap: 8px; } .home-cards p { padding: 8px 10px; } }
